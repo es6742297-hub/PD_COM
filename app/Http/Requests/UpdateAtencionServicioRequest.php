@@ -23,13 +23,13 @@ class UpdateAtencionServicioRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'atencion_id' => ['required', 'integer', 'exists:atencions,id'],
+            'atencion_id' => ['required', 'integer', 'exists:atenciones,id'],
             'servicio_id' => ['required', 'integer', 'exists:servicios,id'],
             'podologo_id' => ['required', 'integer', 'exists:podologos,id'],
             'cantidad' => ['required', 'integer', 'min:1'],
             'precio_unitario' => ['required', 'numeric', 'min:0'],
             'subtotal' => ['required', 'numeric', 'min:0'],
-            'comision' => ['required', 'numeric', 'min:0']
+            'comision' => ['required', 'numeric', 'min:0'],
         ];
     }
 }

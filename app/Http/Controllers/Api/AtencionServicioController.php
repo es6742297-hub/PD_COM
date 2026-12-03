@@ -3,39 +3,116 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use App\Http\Requests\StoreAtencionServicioRequest;
 use App\Http\Requests\UpdateAtencionServicioRequest;
-use App\Models\AtencionServicio;
-use App\Http\Resources\AtencionServicioResource;
 use App\Http\Resources\AtencionServicioCollection;
+use App\Http\Resources\AtencionServicioResource;
+use App\Models\AtencionServicio;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use OpenApi\Attributes as OA;
+use Symfony\Component\HttpFoundation\Response;
 
+#[OA\Tag(name: 'Servicios Realizados', description: 'Gestión de servicios realizados en atenciones')]
 class AtencionServicioController extends Controller
 {
-     public function index()
+    use AuthorizesRequests;
+
+    #[OA\Get(
+        path: '/api/atencionservicio',
+        summary: 'Listar todos los servicios realizados',
+        tags: ['Servicios Realizados'],
+        security: [['sanctum' => []]],
+        responses: [
+            new OA\Response(response: 200, description: 'Lista de servicios obtenida exitosamente'),
+            new OA\Response(response: 403, description: 'No autorizado'),
+        ]
+    )]
+    public function index()
     {
-        return AtencionServicioCollection::collection(AtencionServicio::all());
+        $this->authorize('viewAny', AtencionServicio::class);
+
+        return new AtencionServicioCollection(AtencionServicio::all());
     }
 
-    public function show(AtencionServicio $atencionServicio)
+    #[OA\Get(
+        path: '/api/atencionservicio/{id}',
+        summary: 'Obtener un servicio realizado específico',
+        tags: ['Servicios Realizados'],
+        security: [['sanctum' => []]],
+        parameters: [
+            new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'Servicio encontrado'),
+            new OA\Response(response: 404, description: 'Servicio no encontrado'),
+        ]
+    )]
+    public function show(AtencionServicio $atencionservicio)
     {
-        return new AtencionServicioResource($atencionServicio->load('atencion', 'servicio'));
-        
-    }
-    
-    public function store(StoreAtencionServicioRequest $request){ 
-        $atencionServicio = AtencionServicio::create($request->all()); 
-        return response()->json(new AtencionServicioResource($atencionServicio), Response::HTTP_CREATED); // 201 Created 
+        $this->authorize('view', $atencionservicio);
+
+        return new AtencionServicioResource($atencionservicio->load('atencion', 'servicio'));
     }
 
-    public function update(UpdateAtencionServicioRequest $request, AtencionServicio $atencionServicio){ 
-        $atencionServicio->update($request->all()); 
-        return response()->json(new AtencionServicioResource($atencionServicio), Response::HTTP_OK); // 200 
+    #[OA\Post(
+        path: '/api/atencionservicio',
+        summary: 'Crear un nuevo servicio realizado',
+        tags: ['Servicios Realizados'],
+        security: [['sanctum' => []]],
+        requestBody: new OA\RequestBody(required: true),
+        responses: [
+            new OA\Response(response: 201, description: 'Servicio creado exitosamente'),
+            new OA\Response(response: 403, description: 'No autorizado'),
+        ]
+    )]
+    public function store(StoreAtencionServicioRequest $request)
+    {
+        $this->authorize('create', AtencionServicio::class);
+        $atencionServicio = AtencionServicio::create($request->all());
+
+        return response()->json(new AtencionServicioResource($atencionServicio), Response::HTTP_CREATED);
     }
 
-    public function destroy(AtencionServicio $atencionServicio){ 
-        $atencionServicio->delete();
-        return response()->json(null, Response::HTTP_NO_CONTENT); // 204 No Content 
+    #[OA\Put(
+        path: '/api/atencionservicio/{id}',
+        summary: 'Actualizar un servicio realizado',
+        tags: ['Servicios Realizados'],
+        security: [['sanctum' => []]],
+        parameters: [
+            new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        requestBody: new OA\RequestBody(required: true),
+        responses: [
+            new OA\Response(response: 200, description: 'Servicio actualizado'),
+            new OA\Response(response: 403, description: 'No autorizado'),
+        ]
+    )]
+    public function update(UpdateAtencionServicioRequest $request, AtencionServicio $atencionservicio)
+    {
+        $this->authorize('update', $atencionservicio);
+        $atencionservicio->update($request->all());
+
+        return response()->json(new AtencionServicioResource($atencionservicio), Response::HTTP_OK);
+    }
+
+    #[OA\Delete(
+        path: '/api/atencionservicio/{id}',
+        summary: 'Eliminar un servicio realizado',
+        tags: ['Servicios Realizados'],
+        security: [['sanctum' => []]],
+        parameters: [
+            new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        responses: [
+            new OA\Response(response: 204, description: 'Servicio eliminado'),
+            new OA\Response(response: 403, description: 'No autorizado'),
+        ]
+    )]
+    public function destroy(AtencionServicio $atencionservicio)
+    {
+        $this->authorize('delete', $atencionservicio);
+        $atencionservicio->delete();
+
+        return response()->json(null, Response::HTTP_NO_CONTENT);
     }
 }

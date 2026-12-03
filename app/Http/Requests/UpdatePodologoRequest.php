@@ -25,7 +25,7 @@ class UpdatePodologoRequest extends FormRequest
         return [
             'nombre' => ['required', 'string', 'max:255'],
             'apellidos' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:podologos,email,' . $this->route('podologo')],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:podologos,email,'.$this->route('podologo')->id],
             'telefono' => ['nullable', 'string', 'max:20'],
             'porcentaje_comision' => ['nullable', 'numeric', 'between:0,100'],
             'activo' => ['nullable', 'boolean'],

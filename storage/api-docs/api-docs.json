@@ -1,0 +1,808 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Podología API",
+        "description": "API para gestión de servicios podológicos, podologos, atenciones y nómina semanal",
+        "contact": {
+            "name": "API Support",
+            "url": "https://example.com/support",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Local development server"
+        },
+        {
+            "url": "https://api.example.com",
+            "description": "Production server"
+        }
+    ],
+    "paths": {
+        "/api/atencion": {
+            "get": {
+                "tags": [
+                    "Atenciones"
+                ],
+                "summary": "Listar todas las atenciones",
+                "operationId": "50abc84fdd93cf163b638601b4757810",
+                "responses": {
+                    "200": {
+                        "description": "Lista de atenciones obtenida exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Atenciones"
+                ],
+                "summary": "Crear una nueva atención",
+                "operationId": "8d0a67e813a7d49743343bd2cd648c25",
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Atención creada exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/atencion/{id}": {
+            "get": {
+                "tags": [
+                    "Atenciones"
+                ],
+                "summary": "Obtener una atención específica",
+                "operationId": "c207b5ebb95967f78a3c7c98d348d693",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Atención encontrada"
+                    },
+                    "404": {
+                        "description": "Atención no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Atenciones"
+                ],
+                "summary": "Actualizar una atención",
+                "operationId": "0dd3f7fd3df6dfd1539b6bd97671db76",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Atención actualizada"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Atenciones"
+                ],
+                "summary": "Eliminar una atención",
+                "operationId": "0c42bd6da57609aae426e7999d090bca",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Atención eliminada"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/atencionservicio": {
+            "get": {
+                "tags": [
+                    "Servicios Realizados"
+                ],
+                "summary": "Listar todos los servicios realizados",
+                "operationId": "79b0af7854a02646e4fa7d9606d6ae62",
+                "responses": {
+                    "200": {
+                        "description": "Lista de servicios obtenida exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Servicios Realizados"
+                ],
+                "summary": "Crear un nuevo servicio realizado",
+                "operationId": "b4056ca8d589533c7874a5a33687b306",
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Servicio creado exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/atencionservicio/{id}": {
+            "get": {
+                "tags": [
+                    "Servicios Realizados"
+                ],
+                "summary": "Obtener un servicio realizado específico",
+                "operationId": "6a186b7cada62cbe2d0346850b1a958f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Servicio encontrado"
+                    },
+                    "404": {
+                        "description": "Servicio no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Servicios Realizados"
+                ],
+                "summary": "Actualizar un servicio realizado",
+                "operationId": "e32aa97f3746fac1d305311480ad5d8c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Servicio actualizado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Servicios Realizados"
+                ],
+                "summary": "Eliminar un servicio realizado",
+                "operationId": "e3bf11c0ee7ccc107b4cd213ceedb436",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Servicio eliminado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Iniciar sesión",
+                "operationId": "12c5bb10bbce30ef2af5511bf021a453",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "description": "Correo del usuario"
+                                    },
+                                    "contrasena": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "description": "Contraseña del usuario"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Inicio de sesión exitoso"
+                    },
+                    "401": {
+                        "description": "Credenciales inválidas"
+                    }
+                }
+            }
+        },
+        "/api/nominasemanal": {
+            "get": {
+                "tags": [
+                    "Nomina Semanal"
+                ],
+                "summary": "Listar todas las nóminas semanales",
+                "operationId": "c5a2764843d18a6d74adf2093103244c",
+                "responses": {
+                    "200": {
+                        "description": "Lista de nóminas obtenida exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado - Solo Admin"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Nomina Semanal"
+                ],
+                "summary": "Crear una nueva nómina semanal",
+                "operationId": "4304411fef1d68b908a8848e678b4821",
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Nómina creada exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado - Solo Admin"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/nominasemanal/{id}": {
+            "get": {
+                "tags": [
+                    "Nomina Semanal"
+                ],
+                "summary": "Obtener una nómina semanal específica",
+                "operationId": "9ebead19f1ab51a1d27d4427c709474e",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Nómina encontrada"
+                    },
+                    "403": {
+                        "description": "No autorizado - Solo Admin"
+                    },
+                    "404": {
+                        "description": "Nómina no encontrada"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Nomina Semanal"
+                ],
+                "summary": "Actualizar una nómina semanal",
+                "operationId": "6f4d7fb04d8482b6d40762d1f3d5adae",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Nómina actualizada"
+                    },
+                    "403": {
+                        "description": "No autorizado - Solo Admin"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Nomina Semanal"
+                ],
+                "summary": "Eliminar una nómina semanal",
+                "operationId": "3d77ac1cce99046d5e45c125fa43840a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Nómina eliminada"
+                    },
+                    "403": {
+                        "description": "No autorizado - Solo Admin"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/podologo": {
+            "get": {
+                "tags": [
+                    "Podologos"
+                ],
+                "summary": "Listar todos los podólogos",
+                "operationId": "996b25a00ad727d22bec362ae0809af7",
+                "responses": {
+                    "200": {
+                        "description": "Lista de podólogos obtenida exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Podologos"
+                ],
+                "summary": "Crear un nuevo podólogo",
+                "operationId": "234e0e69abc83f5ad3523606d95d3e11",
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Podólogo creado exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/podologo/{id}": {
+            "get": {
+                "tags": [
+                    "Podologos"
+                ],
+                "summary": "Obtener un podólogo específico",
+                "operationId": "c557087a068dde649fdcfa1cf4caf65b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Podólogo encontrado"
+                    },
+                    "404": {
+                        "description": "Podólogo no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Podologos"
+                ],
+                "summary": "Actualizar un podólogo",
+                "operationId": "2e5147c3eb17ccc0e33d693669a7ce01",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Podólogo actualizado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Podologos"
+                ],
+                "summary": "Eliminar un podólogo",
+                "operationId": "56715293d08d714ac676ac75ec1da993",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Podólogo eliminado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/servicio": {
+            "get": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Listar todos los servicios",
+                "operationId": "b3faaf3e5a77daf3c6ff34d7f371b64d",
+                "responses": {
+                    "200": {
+                        "description": "Lista de servicios obtenida exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Crear un nuevo servicio",
+                "operationId": "777f1233f8a253590e41385954209741",
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Servicio creado exitosamente"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/servicio/{id}": {
+            "get": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Obtener un servicio específico",
+                "operationId": "cdf694bc350e9f4a14702bb25a2a7462",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Servicio encontrado"
+                    },
+                    "404": {
+                        "description": "Servicio no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Actualizar un servicio",
+                "operationId": "cfcf71ae457875d13defba92e32c9e5d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Servicio actualizado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Servicios"
+                ],
+                "summary": "Eliminar un servicio",
+                "operationId": "69bff1b4038b69c84d5e9fde4f6657ec",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Servicio eliminado"
+                    },
+                    "403": {
+                        "description": "No autorizado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "name": "Authorization",
+                "in": "header",
+                "scheme": "bearer",
+                "bearerFormat": "token"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Atenciones",
+            "description": "Gestión de atenciones"
+        },
+        {
+            "name": "Servicios Realizados",
+            "description": "Gestión de servicios realizados en atenciones"
+        },
+        {
+            "name": "Nomina Semanal",
+            "description": "Gestión de nómina semanal (Solo Admin)"
+        },
+        {
+            "name": "Podologos",
+            "description": "Gestión de podólogos"
+        },
+        {
+            "name": "Servicios",
+            "description": "Gestios de servicios"
+        },
+        {
+            "name": "Auth",
+            "description": "Auth"
+        }
+    ]
+}

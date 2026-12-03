@@ -1,17 +1,21 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AtencionServicioController;
+use App\Http\Controllers\Api\LoginController;
+use App\Http\Controllers\Api\NominaSemanalController;
+use App\Http\Controllers\Api\PodologoController;
+use App\Http\Controllers\Api\ServicioController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\Api\PodologoController;
-use App\Http\Controllers\Api\NominaSemanalController;
-use App\Http\Controllers\Api\AtencionServicioController;
+Route::post('login', [LoginController::class, 'Store']);
 
-Route::apiResource('podologo', PodologoController::class);
-Route::apiResource('nominasemanal', NominaSemanalController::class);
-Route::apiResource('atencionservicio', AtencionServicioController::class);
+Route::options('{all:.*}', function () {
+    return response()->json([], 200);
+});
 
-
-
-    
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('podologo', PodologoController::class);
+    Route::apiResource('nominasemanal', NominaSemanalController::class);
+    Route::apiResource('atencionservicio', AtencionServicioController::class);
+    Route::apiResource('servicio', ServicioController::class);
+});

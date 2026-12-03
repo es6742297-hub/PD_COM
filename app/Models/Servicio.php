@@ -2,19 +2,21 @@
 
 namespace App\Models;
 
+use Database\Factories\ServicioFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Servicio extends Model
 {
-    /** @use HasFactory<\Database\Factories\ServicioFactory> */
+    /** @use HasFactory<ServicioFactory> */
     use HasFactory;
 
     protected $fillable = [
         'nombre',
         'descripcion',
         'precio',
+        'porcentaje_comision',
         'duracion_minutos',
         'activo',
     ];
@@ -23,6 +25,7 @@ class Servicio extends Model
     {
         return [
             'precio' => 'decimal:2',
+            'porcentaje_comision' => 'decimal:2',
             'activo' => 'boolean',
         ];
     }
