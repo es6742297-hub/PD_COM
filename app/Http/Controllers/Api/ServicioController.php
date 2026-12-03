@@ -42,7 +42,20 @@ class ServicioController extends Controller
         summary: 'Crear un nuevo servicio',
         tags: ['Servicios'],
         security: [['sanctum' => []]],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['nombre', 'precio', 'porcentaje_comision'],
+                properties: [
+                    new OA\Property(property: 'nombre', type: 'string', example: 'Corte de uñas'),
+                    new OA\Property(property: 'descripcion', type: 'string', example: 'Corte y limpieza de uñas', nullable: true),
+                    new OA\Property(property: 'precio', type: 'number', format: 'float', example: 170.00),
+                    new OA\Property(property: 'porcentaje_comision', type: 'number', format: 'float', example: 20),
+                    new OA\Property(property: 'duracion_minutos', type: 'integer', example: 30, nullable: true),
+                    new OA\Property(property: 'activo', type: 'boolean', example: true, nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 201, description: 'Servicio creado exitosamente'),
             new OA\Response(response: 403, description: 'No autorizado'),
@@ -99,7 +112,19 @@ class ServicioController extends Controller
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
         ],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: 'nombre', type: 'string', example: 'Corte de uñas'),
+                    new OA\Property(property: 'descripcion', type: 'string', example: 'Corte y limpieza de uñas', nullable: true),
+                    new OA\Property(property: 'precio', type: 'number', format: 'float', example: 170.00),
+                    new OA\Property(property: 'porcentaje_comision', type: 'number', format: 'float', example: 20),
+                    new OA\Property(property: 'duracion_minutos', type: 'integer', example: 30, nullable: true),
+                    new OA\Property(property: 'activo', type: 'boolean', example: true, nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 200, description: 'Servicio actualizado'),
             new OA\Response(response: 403, description: 'No autorizado'),

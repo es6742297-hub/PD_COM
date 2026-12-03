@@ -58,7 +58,20 @@ class PodologoController extends Controller
         summary: 'Crear un nuevo podólogo',
         tags: ['Podologos'],
         security: [['sanctum' => []]],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['nombre', 'apellidos', 'email'],
+                properties: [
+                    new OA\Property(property: 'nombre', type: 'string', example: 'Juan'),
+                    new OA\Property(property: 'apellidos', type: 'string', example: 'Pérez García'),
+                    new OA\Property(property: 'email', type: 'string', format: 'email', example: 'juan@example.com'),
+                    new OA\Property(property: 'telefono', type: 'string', example: '1234567890', nullable: true),
+                    new OA\Property(property: 'porcentaje_comision', type: 'number', format: 'float', example: 15, nullable: true),
+                    new OA\Property(property: 'activo', type: 'boolean', example: true, nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 201, description: 'Podólogo creado exitosamente'),
             new OA\Response(response: 403, description: 'No autorizado'),
@@ -80,7 +93,19 @@ class PodologoController extends Controller
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
         ],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: 'nombre', type: 'string', example: 'Juan'),
+                    new OA\Property(property: 'apellidos', type: 'string', example: 'Pérez García'),
+                    new OA\Property(property: 'email', type: 'string', format: 'email', example: 'juan@example.com'),
+                    new OA\Property(property: 'telefono', type: 'string', example: '1234567890', nullable: true),
+                    new OA\Property(property: 'porcentaje_comision', type: 'number', format: 'float', example: 15, nullable: true),
+                    new OA\Property(property: 'activo', type: 'boolean', example: true, nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 200, description: 'Podólogo actualizado'),
             new OA\Response(response: 403, description: 'No autorizado'),

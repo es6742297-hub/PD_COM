@@ -57,7 +57,20 @@ class AtencionController extends Controller
         summary: 'Crear una nueva atención',
         tags: ['Atenciones'],
         security: [['sanctum' => []]],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['paciente_id', 'fecha', 'total'],
+                properties: [
+                    new OA\Property(property: 'paciente_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'fecha', type: 'string', format: 'date-time', example: '2026-12-03T10:30:00'),
+                    new OA\Property(property: 'total', type: 'number', format: 'float', example: 1500.00),
+                    new OA\Property(property: 'metodo_pago', type: 'string', enum: ['efectivo', 'tarjeta', 'transferencia'], example: 'efectivo', nullable: true),
+                    new OA\Property(property: 'estado', type: 'string', enum: ['completada', 'pendiente', 'cancelada'], example: 'completada', nullable: true),
+                    new OA\Property(property: 'observaciones', type: 'string', example: 'Notas sobre la atención', nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 201, description: 'Atención creada exitosamente'),
             new OA\Response(response: 403, description: 'No autorizado'),
@@ -79,7 +92,20 @@ class AtencionController extends Controller
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
         ],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['paciente_id', 'fecha', 'total'],
+                properties: [
+                    new OA\Property(property: 'paciente_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'fecha', type: 'string', format: 'date-time', example: '2026-12-03T10:30:00'),
+                    new OA\Property(property: 'total', type: 'number', format: 'float', example: 1500.00),
+                    new OA\Property(property: 'metodo_pago', type: 'string', enum: ['efectivo', 'tarjeta', 'transferencia'], example: 'efectivo', nullable: true),
+                    new OA\Property(property: 'estado', type: 'string', enum: ['completada', 'pendiente', 'cancelada'], example: 'completada', nullable: true),
+                    new OA\Property(property: 'observaciones', type: 'string', example: 'Notas sobre la atención', nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 200, description: 'Atención actualizada'),
             new OA\Response(response: 403, description: 'No autorizado'),

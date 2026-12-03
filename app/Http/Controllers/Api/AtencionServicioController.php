@@ -59,7 +59,21 @@ class AtencionServicioController extends Controller
         summary: 'Crear un nuevo servicio realizado',
         tags: ['Servicios Realizados'],
         security: [['sanctum' => []]],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['atencion_id', 'servicio_id', 'podologo_id', 'cantidad', 'precio_unitario', 'subtotal', 'comision'],
+                properties: [
+                    new OA\Property(property: 'atencion_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'servicio_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'podologo_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'cantidad', type: 'integer', example: 1),
+                    new OA\Property(property: 'precio_unitario', type: 'number', format: 'float', example: 500.00),
+                    new OA\Property(property: 'subtotal', type: 'number', format: 'float', example: 500.00),
+                    new OA\Property(property: 'comision', type: 'number', format: 'float', example: 100.00),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 201, description: 'Servicio creado exitosamente'),
             new OA\Response(response: 403, description: 'No autorizado'),
@@ -81,7 +95,21 @@ class AtencionServicioController extends Controller
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
         ],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['atencion_id', 'servicio_id', 'podologo_id', 'cantidad', 'precio_unitario', 'subtotal', 'comision'],
+                properties: [
+                    new OA\Property(property: 'atencion_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'servicio_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'podologo_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'cantidad', type: 'integer', example: 1),
+                    new OA\Property(property: 'precio_unitario', type: 'number', format: 'float', example: 500.00),
+                    new OA\Property(property: 'subtotal', type: 'number', format: 'float', example: 500.00),
+                    new OA\Property(property: 'comision', type: 'number', format: 'float', example: 100.00),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 200, description: 'Servicio actualizado'),
             new OA\Response(response: 403, description: 'No autorizado'),

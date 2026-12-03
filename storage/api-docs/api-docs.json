@@ -53,6 +53,59 @@
                 "summary": "Crear una nueva atención",
                 "operationId": "8d0a67e813a7d49743343bd2cd648c25",
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "paciente_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "fecha": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2026-12-03T10:30:00"
+                                    },
+                                    "total": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1500
+                                    },
+                                    "metodo_pago": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "efectivo",
+                                            "tarjeta",
+                                            "transferencia"
+                                        ],
+                                        "example": "efectivo"
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "completada",
+                                            "pendiente",
+                                            "cancelada"
+                                        ],
+                                        "example": "completada"
+                                    },
+                                    "observaciones": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Notas sobre la atención"
+                                    }
+                                },
+                                "required": [
+                                    "paciente_id",
+                                    "fecha",
+                                    "total"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -118,6 +171,59 @@
                     }
                 ],
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "paciente_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "fecha": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "example": "2026-12-03T10:30:00"
+                                    },
+                                    "total": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1500
+                                    },
+                                    "metodo_pago": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "efectivo",
+                                            "tarjeta",
+                                            "transferencia"
+                                        ],
+                                        "example": "efectivo"
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "completada",
+                                            "pendiente",
+                                            "cancelada"
+                                        ],
+                                        "example": "completada"
+                                    },
+                                    "observaciones": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Notas sobre la atención"
+                                    }
+                                },
+                                "required": [
+                                    "paciente_id",
+                                    "fecha",
+                                    "total"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -193,6 +299,55 @@
                 "summary": "Crear un nuevo servicio realizado",
                 "operationId": "b4056ca8d589533c7874a5a33687b306",
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "atencion_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "servicio_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "podologo_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "cantidad": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "precio_unitario": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 500
+                                    },
+                                    "subtotal": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 500
+                                    },
+                                    "comision": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 100
+                                    }
+                                },
+                                "required": [
+                                    "atencion_id",
+                                    "servicio_id",
+                                    "podologo_id",
+                                    "cantidad",
+                                    "precio_unitario",
+                                    "subtotal",
+                                    "comision"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -258,6 +413,55 @@
                     }
                 ],
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "atencion_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "servicio_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "podologo_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "cantidad": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "precio_unitario": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 500
+                                    },
+                                    "subtotal": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 500
+                                    },
+                                    "comision": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 100
+                                    }
+                                },
+                                "required": [
+                                    "atencion_id",
+                                    "servicio_id",
+                                    "podologo_id",
+                                    "cantidad",
+                                    "precio_unitario",
+                                    "subtotal",
+                                    "comision"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -372,6 +576,84 @@
                 "summary": "Crear una nueva nómina semanal",
                 "operationId": "4304411fef1d68b908a8848e678b4821",
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "podologo_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "fecha_inicio": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-01"
+                                    },
+                                    "fecha_fin": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-07"
+                                    },
+                                    "total_servicios": {
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "total_ventas": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2500
+                                    },
+                                    "total_comisiones": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1875
+                                    },
+                                    "bonos": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "nullable": true,
+                                        "example": 0
+                                    },
+                                    "descuentos": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "nullable": true,
+                                        "example": 0
+                                    },
+                                    "total_pagar": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1875
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "pendiente",
+                                            "pagado"
+                                        ],
+                                        "example": "pendiente"
+                                    },
+                                    "pagado_en": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "nullable": true,
+                                        "example": null
+                                    }
+                                },
+                                "required": [
+                                    "podologo_id",
+                                    "fecha_inicio",
+                                    "fecha_fin",
+                                    "total_servicios",
+                                    "total_ventas",
+                                    "total_comisiones",
+                                    "total_pagar"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -440,6 +722,84 @@
                     }
                 ],
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "podologo_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "fecha_inicio": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-01"
+                                    },
+                                    "fecha_fin": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-07"
+                                    },
+                                    "total_servicios": {
+                                        "type": "integer",
+                                        "example": 10
+                                    },
+                                    "total_ventas": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2500
+                                    },
+                                    "total_comisiones": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1875
+                                    },
+                                    "bonos": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "nullable": true,
+                                        "example": 0
+                                    },
+                                    "descuentos": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "nullable": true,
+                                        "example": 0
+                                    },
+                                    "total_pagar": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 1875
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "enum": [
+                                            "pendiente",
+                                            "pagado"
+                                        ],
+                                        "example": "pendiente"
+                                    },
+                                    "pagado_en": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "nullable": true,
+                                        "example": null
+                                    }
+                                },
+                                "required": [
+                                    "podologo_id",
+                                    "fecha_inicio",
+                                    "fecha_fin",
+                                    "total_servicios",
+                                    "total_ventas",
+                                    "total_comisiones",
+                                    "total_pagar"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -515,6 +875,49 @@
                 "summary": "Crear un nuevo podólogo",
                 "operationId": "234e0e69abc83f5ad3523606d95d3e11",
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Juan"
+                                    },
+                                    "apellidos": {
+                                        "type": "string",
+                                        "example": "Pérez García"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "juan@example.com"
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "1234567890"
+                                    },
+                                    "porcentaje_comision": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "nullable": true,
+                                        "example": 15
+                                    },
+                                    "activo": {
+                                        "type": "boolean",
+                                        "nullable": true,
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "apellidos",
+                                    "email"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -580,6 +983,44 @@
                     }
                 ],
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Juan"
+                                    },
+                                    "apellidos": {
+                                        "type": "string",
+                                        "example": "Pérez García"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "juan@example.com"
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "1234567890"
+                                    },
+                                    "porcentaje_comision": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "nullable": true,
+                                        "example": 15
+                                    },
+                                    "activo": {
+                                        "type": "boolean",
+                                        "nullable": true,
+                                        "example": true
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -655,6 +1096,49 @@
                 "summary": "Crear un nuevo servicio",
                 "operationId": "777f1233f8a253590e41385954209741",
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Corte de uñas"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Corte y limpieza de uñas"
+                                    },
+                                    "precio": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 170
+                                    },
+                                    "porcentaje_comision": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 20
+                                    },
+                                    "duracion_minutos": {
+                                        "type": "integer",
+                                        "nullable": true,
+                                        "example": 30
+                                    },
+                                    "activo": {
+                                        "type": "boolean",
+                                        "nullable": true,
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "precio",
+                                    "porcentaje_comision"
+                                ]
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {
@@ -720,6 +1204,44 @@
                     }
                 ],
                 "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "example": "Corte de uñas"
+                                    },
+                                    "descripcion": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "example": "Corte y limpieza de uñas"
+                                    },
+                                    "precio": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 170
+                                    },
+                                    "porcentaje_comision": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 20
+                                    },
+                                    "duracion_minutos": {
+                                        "type": "integer",
+                                        "nullable": true,
+                                        "example": 30
+                                    },
+                                    "activo": {
+                                        "type": "boolean",
+                                        "nullable": true,
+                                        "example": true
+                                    }
+                                }
+                            }
+                        }
+                    },
                     "required": true
                 },
                 "responses": {

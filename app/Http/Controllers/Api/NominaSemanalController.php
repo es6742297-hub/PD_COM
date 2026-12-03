@@ -58,7 +58,25 @@ class NominaSemanalController extends Controller
         summary: 'Crear una nueva nómina semanal',
         tags: ['Nomina Semanal'],
         security: [['sanctum' => []]],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['podologo_id', 'fecha_inicio', 'fecha_fin', 'total_servicios', 'total_ventas', 'total_comisiones', 'total_pagar'],
+                properties: [
+                    new OA\Property(property: 'podologo_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'fecha_inicio', type: 'string', format: 'date', example: '2026-12-01'),
+                    new OA\Property(property: 'fecha_fin', type: 'string', format: 'date', example: '2026-12-07'),
+                    new OA\Property(property: 'total_servicios', type: 'integer', example: 10),
+                    new OA\Property(property: 'total_ventas', type: 'number', format: 'float', example: 2500.00),
+                    new OA\Property(property: 'total_comisiones', type: 'number', format: 'float', example: 1875.00),
+                    new OA\Property(property: 'bonos', type: 'number', format: 'float', example: 0, nullable: true),
+                    new OA\Property(property: 'descuentos', type: 'number', format: 'float', example: 0, nullable: true),
+                    new OA\Property(property: 'total_pagar', type: 'number', format: 'float', example: 1875.00),
+                    new OA\Property(property: 'estado', type: 'string', enum: ['pendiente', 'pagado'], example: 'pendiente', nullable: true),
+                    new OA\Property(property: 'pagado_en', type: 'string', format: 'date-time', example: null, nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 201, description: 'Nómina creada exitosamente'),
             new OA\Response(response: 403, description: 'No autorizado - Solo Admin'),
@@ -80,7 +98,25 @@ class NominaSemanalController extends Controller
         parameters: [
             new OA\Parameter(name: 'id', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
         ],
-        requestBody: new OA\RequestBody(required: true),
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['podologo_id', 'fecha_inicio', 'fecha_fin', 'total_servicios', 'total_ventas', 'total_comisiones', 'total_pagar'],
+                properties: [
+                    new OA\Property(property: 'podologo_id', type: 'integer', example: 1),
+                    new OA\Property(property: 'fecha_inicio', type: 'string', format: 'date', example: '2026-12-01'),
+                    new OA\Property(property: 'fecha_fin', type: 'string', format: 'date', example: '2026-12-07'),
+                    new OA\Property(property: 'total_servicios', type: 'integer', example: 10),
+                    new OA\Property(property: 'total_ventas', type: 'number', format: 'float', example: 2500.00),
+                    new OA\Property(property: 'total_comisiones', type: 'number', format: 'float', example: 1875.00),
+                    new OA\Property(property: 'bonos', type: 'number', format: 'float', example: 0, nullable: true),
+                    new OA\Property(property: 'descuentos', type: 'number', format: 'float', example: 0, nullable: true),
+                    new OA\Property(property: 'total_pagar', type: 'number', format: 'float', example: 1875.00),
+                    new OA\Property(property: 'estado', type: 'string', enum: ['pendiente', 'pagado'], example: 'pendiente', nullable: true),
+                    new OA\Property(property: 'pagado_en', type: 'string', format: 'date-time', example: null, nullable: true),
+                ]
+            )
+        ),
         responses: [
             new OA\Response(response: 200, description: 'Nómina actualizada'),
             new OA\Response(response: 403, description: 'No autorizado - Solo Admin'),
