@@ -24,7 +24,7 @@ class StoreAtencionRequest extends FormRequest
     {
         return [
             'paciente_id' => ['required', 'integer', 'exists:pacientes,id'],
-            'fecha' => ['required', 'datetime'],
+            'fecha' => ['required', 'date_format:Y-m-d\TH:i:s'],
             'total' => ['required', 'numeric', 'min:0'],
             'metodo_pago' => ['nullable', 'string', 'in:efectivo,tarjeta,transferencia'],
             'estado' => ['nullable', 'string', 'in:completada,pendiente,cancelada'],
