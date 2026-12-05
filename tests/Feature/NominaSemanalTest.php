@@ -16,9 +16,14 @@ test('index', function () {
 
     Sanctum::actingAs(User::factory()->create()->assignRole('Administrador'));  // Simula un usuario autenticado con el rol de Administrador
 
-    // Crear podólogos y nómina semanal
-    $podologo = Podologo::factory()->create();
-    NominaSemanal::factory(3)->create(['podologo_id' => $podologo->id]);
+    // Crear podólogos y nómina semanal con diferentes fechas
+    $podologo1 = Podologo::factory()->create();
+    $podologo2 = Podologo::factory()->create();
+    $podologo3 = Podologo::factory()->create();
+    
+    NominaSemanal::factory()->create(['podologo_id' => $podologo1->id, 'fecha_inicio' => now()->startOfWeek()]);
+    NominaSemanal::factory()->create(['podologo_id' => $podologo2->id, 'fecha_inicio' => now()->startOfWeek()]);
+    NominaSemanal::factory()->create(['podologo_id' => $podologo3->id, 'fecha_inicio' => now()->startOfWeek()]);
 
     $response = $this->getJson('/api/nominasemanal');  // Realiza una solicitud GET a la ruta /api/nominasemanal
 
