@@ -5,7 +5,7 @@
         "description": "API para gestión de servicios podológicos, podologos, atenciones y nómina semanal",
         "contact": {
             "name": "API Support",
-            "url": "https://example.com/support",
+            "url": "https://esp.pedespa.com/support",
             "email": "support@example.com"
         },
         "license": {
@@ -20,7 +20,7 @@
             "description": "Local development server"
         },
         {
-            "url": "https://api.example.com",
+            "url": "https://esp.pedespa.com",
             "description": "Production server"
         }
     ],

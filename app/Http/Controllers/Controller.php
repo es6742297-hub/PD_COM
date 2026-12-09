@@ -11,7 +11,7 @@ use OpenApi\Attributes as OA;
     contact: new OA\Contact(
         name: 'API Support',
         email: 'support@example.com',
-        url: 'https://example.com/support'
+        url: 'https://esp.pedespa.com/support'
     ),
     license: new OA\License(
         name: 'Apache 2.0',
@@ -31,7 +31,7 @@ use OpenApi\Attributes as OA;
     description: 'Local development server'
 )]
 #[OA\Server(
-    url: 'https://api.example.com',
+    url: 'https://esp.pedespa.com',
     description: 'Production server'
 )]
 
